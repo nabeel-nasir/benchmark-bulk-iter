@@ -12,12 +12,11 @@ void iterative_process() {
     FILE *out = fopen("output_iterative.txt", "w");
     if (!in || !out) return;
 
-    // Frequent access to Secondary Storage for every integer processed [cite: 649, 750]
+    // Frequent access to Secondary Storage for every integer processed 
     for (int i = 0; i < NUM_INTS; i++) {
-        if (fscanf(in, "%d", &val) == 1) {
+            fscanf(in, "%d", &val);
             val *= 5; // CPU processes value, then writes it back out
             fprintf(out, "%d\n", val);
-        }
     }
     
     fclose(in);
@@ -36,3 +35,4 @@ int main() {
 
     return 0;
 }
+
